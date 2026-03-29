@@ -1,0 +1,61 @@
+Note: Access your voting app at http://localhost:31000 and results at http://localhost:31001.
+
+apritc@BMDVAPRITC k8s-for-beginners % cd voting-app-demo 
+apritc@BMDVAPRITC voting-app-demo % kubectl create -f .
+pod/db created
+service/db created
+pod/redis created
+service/redis created
+pod/result created
+service/result created
+service/vote created
+pod/vote created
+pod/worker created
+apritc@BMDVAPRITC voting-app-demo % kubectl get all
+NAME         READY   STATUS              RESTARTS   AGE
+pod/db       1/1     Running             0          7s
+pod/redis    1/1     Running             0          7s
+pod/result   0/1     ContainerCreating   0          7s
+pod/vote     0/1     ContainerCreating   0          7s
+pod/worker   0/1     ContainerCreating   0          7s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/db           ClusterIP   10.43.32.34     <none>        5432/TCP       7s
+service/kubernetes   ClusterIP   10.43.0.1       <none>        443/TCP        28d
+service/redis        ClusterIP   10.43.247.173   <none>        6379/TCP       7s
+service/result       NodePort    10.43.89.75     <none>        80:31001/TCP   7s
+service/vote         NodePort    10.43.193.115   <none>        80:31000/TCP   7s
+apritc@BMDVAPRITC voting-app-demo % kubectl get nodes -o wide
+NAME                   STATUS   ROLES           AGE   VERSION        INTERNAL-IP    EXTERNAL-IP    OS-IMAGE             KERNEL-VERSION   CONTAINER-RUNTIME
+lima-rancher-desktop   Ready    control-plane   28d   v1.34.4+k3s1   192.168.5.15   192.168.5.15   Alpine Linux v3.20   6.6.65-0-virt    docker://26.1.5
+apritc@BMDVAPRITC voting-app-demo % 
+apritc@BMDVAPRITC voting-app-demo % 
+apritc@BMDVAPRITC voting-app-demo % 
+apritc@BMDVAPRITC voting-app-demo % kubectl get all
+NAME         READY   STATUS    RESTARTS   AGE
+pod/db       1/1     Running   0          3m6s
+pod/redis    1/1     Running   0          3m6s
+pod/result   1/1     Running   0          3m6s
+pod/vote     1/1     Running   0          3m6s
+pod/worker   1/1     Running   0          3m6s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/db           ClusterIP   10.43.32.34     <none>        5432/TCP       3m6s
+service/kubernetes   ClusterIP   10.43.0.1       <none>        443/TCP        28d
+service/redis        ClusterIP   10.43.247.173   <none>        6379/TCP       3m6s
+service/result       NodePort    10.43.89.75     <none>        80:31001/TCP   3m6s
+service/vote         NodePort    10.43.193.115   <none>        80:31000/TCP   3m6s
+apritc@BMDVAPRITC voting-app-demo % kubectl delete -f .
+pod "db" deleted from default namespace
+service "db" deleted from default namespace
+pod "redis" deleted from default namespace
+service "redis" deleted from default namespace
+pod "result" deleted from default namespace
+service "result" deleted from default namespace
+service "vote" deleted from default namespace
+pod "vote" deleted from default namespace
+pod "worker" deleted from default namespace
+apritc@BMDVAPRITC voting-app-demo % kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   28d
+apritc@BMDVAPRITC voting-app-demo % 

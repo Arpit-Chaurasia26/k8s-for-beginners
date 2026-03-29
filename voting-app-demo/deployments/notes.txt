@@ -1,0 +1,123 @@
+Note: Access your voting app at http://localhost:31000 and results at http://localhost:31001.
+
+apritc@BMDVAPRITC k8s-for-beginners % cd voting-app-demo 
+apritc@BMDVAPRITC voting-app-demo % cd deployments 
+apritc@BMDVAPRITC deployments % kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   28d
+apritc@BMDVAPRITC deployments % clear
+apritc@BMDVAPRITC deployments % kubectl create -f .
+deployment.apps/db created
+service/db created
+deployment.apps/redis created
+service/redis created
+deployment.apps/result created
+service/result created
+deployment.apps/vote created
+service/vote created
+deployment.apps/worker created
+apritc@BMDVAPRITC deployments % kubectl get svc
+NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+db           ClusterIP   10.43.152.250   <none>        5432/TCP       31s
+kubernetes   ClusterIP   10.43.0.1       <none>        443/TCP        28d
+redis        ClusterIP   10.43.194.252   <none>        6379/TCP       31s
+result       NodePort    10.43.114.113   <none>        80:31001/TCP   31s
+vote         NodePort    10.43.199.58    <none>        80:31000/TCP   31s
+apritc@BMDVAPRITC deployments % kubectl get deployment
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+db       1/1     1            1           43s
+redis    1/1     1            1           42s
+result   1/1     1            1           42s
+vote     1/1     1            1           42s
+worker   1/1     1            1           42s
+apritc@BMDVAPRITC deployments % kubectl get rs
+NAME                DESIRED   CURRENT   READY   AGE
+db-6d4d465497       1         1         1       48s
+redis-664fbf775b    1         1         1       48s
+result-7b7f69957f   1         1         1       48s
+vote-6d8f9ddcdd     1         1         1       48s
+worker-89f44c667    1         1         1       48s
+apritc@BMDVAPRITC deployments % kubectl get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+db-6d4d465497-mg9hm       1/1     Running   0          65s
+redis-664fbf775b-lwh52    1/1     Running   0          65s
+result-7b7f69957f-x45cr   1/1     Running   0          65s
+vote-6d8f9ddcdd-vrmmw     1/1     Running   0          65s
+worker-89f44c667-x87gr    1/1     Running   0          65s
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % kubectl get all
+NAME                          READY   STATUS    RESTARTS   AGE
+pod/db-6d4d465497-mg9hm       1/1     Running   0          70s
+pod/redis-664fbf775b-lwh52    1/1     Running   0          70s
+pod/result-7b7f69957f-x45cr   1/1     Running   0          70s
+pod/vote-6d8f9ddcdd-vrmmw     1/1     Running   0          70s
+pod/worker-89f44c667-x87gr    1/1     Running   0          70s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/db           ClusterIP   10.43.152.250   <none>        5432/TCP       70s
+service/kubernetes   ClusterIP   10.43.0.1       <none>        443/TCP        28d
+service/redis        ClusterIP   10.43.194.252   <none>        6379/TCP       70s
+service/result       NodePort    10.43.114.113   <none>        80:31001/TCP   70s
+service/vote         NodePort    10.43.199.58    <none>        80:31000/TCP   70s
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/db       1/1     1            1           71s
+deployment.apps/redis    1/1     1            1           70s
+deployment.apps/result   1/1     1            1           70s
+deployment.apps/vote     1/1     1            1           70s
+deployment.apps/worker   1/1     1            1           70s
+
+NAME                                DESIRED   CURRENT   READY   AGE
+replicaset.apps/db-6d4d465497       1         1         1       70s
+replicaset.apps/redis-664fbf775b    1         1         1       70s
+replicaset.apps/result-7b7f69957f   1         1         1       70s
+replicaset.apps/vote-6d8f9ddcdd     1         1         1       70s
+replicaset.apps/worker-89f44c667    1         1         1       70s
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % kubectl get nodes -o wide
+NAME                   STATUS   ROLES           AGE   VERSION        INTERNAL-IP    EXTERNAL-IP    OS-IMAGE             KERNEL-VERSION   CONTAINER-RUNTIME
+lima-rancher-desktop   Ready    control-plane   28d   v1.34.4+k3s1   192.168.5.15   192.168.5.15   Alpine Linux v3.20   6.6.65-0-virt    docker://26.1.5
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % kubectl get deployment
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+db       1/1     1            1           3m57s
+redis    1/1     1            1           3m56s
+result   1/1     1            1           3m56s
+vote     1/1     1            1           3m56s
+worker   1/1     1            1           3m56s
+apritc@BMDVAPRITC deployments % kubectl scale deploy vote --replicas=5
+deployment.apps/vote scaled
+apritc@BMDVAPRITC deployments % kubectl get deployment                
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+db       1/1     1            1           4m40s
+redis    1/1     1            1           4m39s
+result   1/1     1            1           4m39s
+vote     5/5     5            5           4m39s
+worker   1/1     1            1           4m39s
+apritc@BMDVAPRITC deployments % kubectl get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+db-6d4d465497-mg9hm       1/1     Running   0          4m44s
+redis-664fbf775b-lwh52    1/1     Running   0          4m44s
+result-7b7f69957f-x45cr   1/1     Running   0          4m44s
+vote-6d8f9ddcdd-2bjk8     1/1     Running   0          30s
+vote-6d8f9ddcdd-grk2f     1/1     Running   0          30s
+vote-6d8f9ddcdd-vrmmw     1/1     Running   0          4m44s
+vote-6d8f9ddcdd-z95np     1/1     Running   0          30s
+vote-6d8f9ddcdd-zzqdc     1/1     Running   0          30s
+worker-89f44c667-x87gr    1/1     Running   0          4m44s
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % 
+apritc@BMDVAPRITC deployments % kubectl delete -f .
+deployment.apps "db" deleted from default namespace
+service "db" deleted from default namespace
+deployment.apps "redis" deleted from default namespace
+service "redis" deleted from default namespace
+deployment.apps "result" deleted from default namespace
+service "result" deleted from default namespace
+deployment.apps "vote" deleted from default namespace
+service "vote" deleted from default namespace
+deployment.apps "worker" deleted from default namespace
+
